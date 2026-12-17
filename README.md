@@ -17,3 +17,11 @@ Tablo günlükteki son başlangıç bölümünü özetler. Okuma saati bilgisaya
 `python -m unittest -v` komutu örnek kayıt ve taklit HTTP bağlantısı kullanır. Robot gerekmez. Gerçek robot günlüklerini ve ağ yakalamalarını depoya eklemeyin.
 
 [V02 tek seferlik KNI okuması](V02/README.md) için `python V02/Katana_V02.py` çalıştırın.
+
+## V03 • Beş ölçümlük izleme
+
+Proje kökünde `python V03/Katana_V03.py` çalıştırın. V02 klasörünü koruyun. V02.1 ile aynı bağlantı ve okuma işlevi kullanılır. Program açılışta bağlantı kurmaz. **5 ölçüm başlat** her başarılı okumadan 5 saniye sonra bir sonraki örneği alır. İlk iletişim hatasında durur. Okumayı durdur düğmesi bekleyen okumayı iptal eder, devam eden sorguyu tamamlar. Bu düğme robotu durdurmaz.
+
+Tablodaki fark en yüksek ve en düşük ham sayım arasındadır. Kod değişimi ardışık örnekler arasındaki geçiş sayısıdır. Grafik her eksende ilk örneği sıfır alır. Sayaç taşması düzeltilmez. Oturumlar yerel kayitlar klasörüne CSV olarak kaydedilir. Eksen 1 uyarısı geçmiş günlükten gelir. Canlı heartbeat veya fiziksel konum doğrulaması yapılmaz.
+
+[KNI durum kodları](https://github.com/uos/katana_driver/blob/kinetic/kni/KNI_4.3.0/include/KNI/kmlMotBase.h) sürüme göre farklı yorumlanabilir. Uygulamada motor veya kalibrasyon komutu yoktur.
