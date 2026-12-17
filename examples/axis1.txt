@@ -1,0 +1,8 @@
+starting controlbox
+controlbox firmware V2.2.0
+initAxes(): axis 1 has no heartbeat!
+firmware : 0.0.0 | 2.0.2 | 2.0.2 | 2.0.2 | 2.0.2 | 2.0.2
+bootloader : 0.0.0 | 1.2.2 | 1.2.2 | 1.2.2 | 1.2.2 | 1.2.2
+hardware : 0.0 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0
+Warning: the robot has mixed axis controller hardware. Current controller will be disabled.
+StopperThread: heartbeat error (axis 1)
