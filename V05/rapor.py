@@ -1,4 +1,5 @@
 """R-02. Bounded, read-only comparison. No KNI driver initialization."""
+import argparse
 import socket
 import struct
 import sys
@@ -38,18 +39,24 @@ def read_axis(conn, axis, version):
     return struct.unpack('>BhhB', data[2:])
 
 
-def report(emit):
+def report(emit, log_only=False):
     step = 'Günlük'
     try:
         fw, rows, alerts, _ = parse(read_robot())
         emit('Kontrol kartı ' + fw)
         for line in alerts:
             emit(line)
+        if log_only:
+            for axis, firmware, loader, hardware, _ in rows:
+                emit(f'E{axis} | Açılış {firmware} | Bootloader {loader} | Donanım {hardware}')
+            emit('Yalnızca HTTP günlüğü okundu. KNI sorgusu yapılmadı.')
+            return 0
         if fw.upper() != 'V2.2.0':
             raise ValueError('R-02 için beklenen kart sürümü bulunamadı')
         step = 'KNI bağlantısı'
         with socket.create_connection(('192.168.1.9', 5566), timeout=3,
                                       source_address=('192.168.1.100', 0)) as sock:
+            step = 'KNI yankı (Z), eksen sorguları henüz başlamadı'
             query(sock, ECHO)
             for axis in ORDER:
                 step = f'Eksen {axis} / V'
@@ -71,6 +78,9 @@ def report(emit):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--log-only', action='store_true', help='Sadece HTTP günlüğünü oku')
+    args = parser.parse_args()
     folder = ROOT / 'kayitlar'
     folder.mkdir(exist_ok=True)
     path = folder / datetime.now().strftime('R02_%Y%m%d_%H%M%S_%f.txt')
@@ -81,7 +91,7 @@ def main():
             print(line, flush=True)
         emit('R-02 V05 • ' + datetime.now().isoformat(timespec='seconds'))
         emit('Salt okunur. Akım, canlı heartbeat ve hareket güvenliği doğrulanmaz.')
-        return report(emit)
+        return report(emit, args.log_only)
 
 
 if __name__ == '__main__':

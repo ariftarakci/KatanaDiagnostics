@@ -37,7 +37,7 @@ def parse(data):
         fault = re.search(rf'(?i)axis\s+{i}\s+has no heartbeat|heartbeat error\s*\(axis\s+{i}\)',s)
         status = 'Heartbeat hatası' if fault else 'Canlı durum bilinmiyor'
         rows.append((i,*vals,status))
-    alerts = [l.strip() for l in s.splitlines() if re.search('warning|error|fail|no heartbeat|fault',l,re.I)]
+    alerts = [l.strip() for l in s.splitlines() if re.search('warning|error|fail|no heartbeat|fault|CAN_BUS_ERR|CAN EMERGENCY|no longer receiving heartbeat|InstantStop',l,re.I)]
     return m[1],rows,alerts,raw
 
 def main():

@@ -47,3 +47,13 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Kod -6 .*Eksen 1'):
             r.read_axis(c,1,False)
         self.assertEqual(c.sendall.call_count,2)
+
+    @patch.object(r.socket, 'create_connection')
+    def test_log_only(self, connect):
+        data = (r.ROOT/'examples/axis1.txt').read_bytes()
+        extra = b'\nCAN EMERGENCY AXIS 4: CAN_BUS_ERR 3\nStopperThread: axis 1: no longer receiving heartbeat\n'
+        lines = []
+        with patch.object(r, 'read_robot', return_value=data+extra):
+            self.assertEqual(r.report(lines.append, True), 0)
+        connect.assert_not_called()
+        self.assertTrue(all(line in lines for line in extra.decode().splitlines() if line))
