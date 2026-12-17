@@ -15,3 +15,5 @@ Tablo günlükteki son başlangıç bölümünü özetler. Okuma saati bilgisaya
 ## Test
 
 `python -m unittest -v` komutu örnek kayıt ve taklit HTTP bağlantısı kullanır. Robot gerekmez. Gerçek robot günlüklerini ve ağ yakalamalarını depoya eklemeyin.
+
+[V02 tek seferlik KNI okuması](V02/README.md) için `python V02/Katana_V02.py` çalıştırın.
