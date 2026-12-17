@@ -25,3 +25,9 @@ Proje kökünde `python V03/Katana_V03.py` çalıştırın. V02 klasörünü kor
 Tablodaki fark en yüksek ve en düşük ham sayım arasındadır. Kod değişimi ardışık örnekler arasındaki geçiş sayısıdır. Grafik her eksende ilk örneği sıfır alır. Sayaç taşması düzeltilmez. Oturumlar yerel kayitlar klasörüne CSV olarak kaydedilir. Eksen 1 uyarısı geçmiş günlükten gelir. Canlı heartbeat veya fiziksel konum doğrulaması yapılmaz.
 
 [KNI durum kodları](https://github.com/uos/katana_driver/blob/kinetic/kni/KNI_4.3.0/include/KNI/kmlMotBase.h) sürüme göre farklı yorumlanabilir. Uygulamada motor veya kalibrasyon komutu yoktur.
+
+## V04 • R-02 eksen sürümü karşılaştırması
+
+V02 ve V03 kapalıyken proje kökünde `python V04/eksen.py` çalıştırın. R-02 doğrudan Ethernet A üzerinden bağlı, Wi-Fi kapalı olmalı. Program TCP 5566 üzerinden bir yankı kontrolü yapar ve kartın eksen 2 için bildirdiği sürüm 2.0.2 ise eksen 1 sürümünü ister. Hata olursa durur. V02'nin CRC kontrolünü ve hata ayrıntısı okumasını kullanır. Durum değiştirme ve hareket komutu içermez.
+
+Kaynaklar [KNI recvSFW](https://github.com/uos/katana_driver/blob/kinetic/kni/KNI_4.3.0/src/Base/kmlMotBase.cpp) ve [400 6M180 örnek sürücü adresleri](https://github.com/uos/katana_driver/blob/kinetic/kni/KNI_4.3.0/configfiles400/katana6M180.cfg). 1 ve 2 adresleri örnek profilden alınmıştır. R-02 üzerinde henüz doğrulanmamıştır. Sürüm, ana kartın önbelleğinden gelebilir. Eksenin anlık haberleşmesini veya harekete hazır olduğunu kanıtlamaz. Beklenen küçük v yanıt başlığı uyuşmazsa program ham veriyi göstererek durur.
