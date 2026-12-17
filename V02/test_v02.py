@@ -35,3 +35,28 @@ class ReadTests(unittest.TestCase):
         with self.assertRaises(KeyError):
             k.query(c, b'?')
         c.sendall.assert_not_called()
+
+    @patch.object(k.socket, 'create_connection')
+    def test_real_error_and_synthetic_detail(self, connect):
+        c = connect.return_value.__enter__.return_value
+        detail = bytes([193, 90, 254, 1]) + b'Example'.ljust(51, bytes(1))
+        c.recv.side_effect = [bytes.fromhex('c0'), bytes.fromhex('5000'),
+                              detail[:5], detail[5:] + k.checksum(detail)]
+        with self.assertRaisesRegex(ValueError, 'Kod -2 .*Eksen 1 .*0x5A .*Example'):
+            k.snapshot()
+        self.assertEqual([x.args[0] for x in c.sendall.call_args_list],
+                         [k.ECHO, bytes.fromhex('00 00 00 c1')])
+
+    def test_nested_error_stops(self):
+        c = MagicMock()
+        c.recv.side_effect = [bytes.fromhex('c05000')]*2
+        with self.assertRaisesRegex(ValueError, 'Ayrıntı alınamadı'):
+            k.query(c, k.STATUS)
+        self.assertEqual(c.sendall.call_count, 2)
+
+    def test_invalid_error_crc_stops(self):
+        c = MagicMock()
+        c.recv.side_effect = [bytes.fromhex('c05001')]
+        with self.assertRaisesRegex(ValueError, 'CRC'):
+            k.query(c, k.ECHO)
+        c.sendall.assert_called_once_with(k.ECHO)

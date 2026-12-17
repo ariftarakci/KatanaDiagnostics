@@ -13,3 +13,7 @@ KNI 4.3.0 kaynak referansları
 - [CRC](https://github.com/uos/katana_driver/blob/kinetic/kni/KNI_4.3.0/src/Base/CRC.cpp)
 
 Çevrimdışı testler için depo kökünde `python -m unittest -v` kullanın. Gerçek V2.2.0 kartı üzerinde doğrulama bekleniyor.
+
+## V02.1
+
+Geçerli C0 50 00 yanıtı alındığında aynı bağlantıda bir kez KNI hata ayrıntısı sorgulanır. C1 yanıtının 57 baytı ve CRC değeri doğrulanır. Son komut, işaretli hata kodu, cihaz numarası ve kartın açıklaması gösterilir. Ayrıntı okunamasa bile sonraki sorgulara geçilmez. Örnek C0 gerçek kayıttan, testteki C1 ise sentetik veriden gelir.
