@@ -31,3 +31,9 @@ Tablodaki fark en yüksek ve en düşük ham sayım arasındadır. Kod değişim
 V02 ve V03 kapalıyken proje kökünde `python V04/eksen.py` çalıştırın. R-02 doğrudan Ethernet A üzerinden bağlı, Wi-Fi kapalı olmalı. Program TCP 5566 üzerinden bir yankı kontrolü yapar ve kartın eksen 2 için bildirdiği sürüm 2.0.2 ise eksen 1 sürümünü ister. Hata olursa durur. V02'nin CRC kontrolünü ve hata ayrıntısı okumasını kullanır. Durum değiştirme ve hareket komutu içermez.
 
 Kaynaklar [KNI recvSFW](https://github.com/uos/katana_driver/blob/kinetic/kni/KNI_4.3.0/src/Base/kmlMotBase.cpp) ve [400 6M180 örnek sürücü adresleri](https://github.com/uos/katana_driver/blob/kinetic/kni/KNI_4.3.0/configfiles400/katana6M180.cfg). 1 ve 2 adresleri örnek profilden alınmıştır. R-02 üzerinde henüz doğrulanmamıştır. Sürüm, ana kartın önbelleğinden gelebilir. Eksenin anlık haberleşmesini veya harekete hazır olduğunu kanıtlamaz. Beklenen küçük v yanıt başlığı uyuşmazsa program ham veriyi göstererek durur.
+
+## V05 • R-02 eksen raporu
+
+Diğer istemcileri kapatın. V01 ile aynı doğrudan Ethernet bağlantısında proje kökünden `python V05/rapor.py` çalıştırın. Rapor yerel kayitlar klasörüne yazılır. Önce açılış günlüğü, sonra KNI yankısı, her eksen için sürüm ve durum okunur. İlk hatada otomatik tekrar yapılmaz. Hata ayrıntısı için tek C1 isteği yapılabilir. V01 ve V02 modülleri gereklidir.
+
+[KNI recvSFW ve recvPVP](https://github.com/uos/katana_driver/blob/kinetic/kni/KNI_4.3.0/src/Base/kmlMotBase.cpp) temel alınmıştır. V yanıtında R-02 örneğindeki adres ve alt komut kontrol edilir. D yanıtında küçük d başlığı varsayımı henüz donanımda sınanmadı. Tip ve PWM ham değerlerdir. Günlük ve kart yanıtları farklı zamanlardan olabilir. Eksen haberleşmesi, gerçek akım, korumalar ve mekanik durum bu raporla doğrulanamaz. Hareket, reset, kalibrasyon veya limit yazma işlevi yoktur.
